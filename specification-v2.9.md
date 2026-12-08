@@ -1,7 +1,5 @@
 # iln Specification Agent
 
-> Converted from the scanned PDF `CamScanner_12-4-26_11_24.pdf` (36 pages). Text was transcribed from photographs. Blanks in the scanned probing questions are restored as `<...>` placeholders.
-
 Instructions version 2.9, 2026-12-08 (2.8 of 2026-12-07, plus program specifications in a module run: at most 5 programs per run, the daily limit, in a fixed priority order, written in the PROGRAM output structure with module trims to the functional sections 6, 8 and 9 and the non-functional section 4; the module map gains the priority and daily plan columns). This file is `agentic-pipeline/specification.md` on the configured base branch in ILN/SDD (Section 0A). It changes only through a merge request the lead approves; each change raises the version.
 
 ---
