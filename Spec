@@ -1,0 +1,231 @@
+Based on this conversation, Vijay is very clearly redefining what a program-level specification should look like for your SDD MVP.
+
+He is not questioning the Specification Agent’s ability to extract information from the source code. He is questioning how that information is organized, presented and consumed.
+
+He wants a specification that is:
+
+* Simple, structured and readable.
+* Sufficient to recreate the program.
+* Consumable by both humans and AI agents.
+* Verifiable by a mainframe developer or SME.
+* Auditable before being passed to another agent.
+
+1. Expected program specification structure
+
+Vijay explicitly identified three core components of a program specification.
+
+Program Specification
+
+Single authoritative specification
+
+Functionality
+
+What does the program do?
+
+Data Specification
+
+What data does it use?
+
+Business Rules
+
+How does it process data?
+
+2. What exactly should be inside the document?
+
+Program identification
+
+Keep this minimal so that the developer and agent know which program the specification represents.
+
+Attribute	Description
+Program name	COBOL program identifier
+Module	Associated business module
+Application	ILN
+Source reference	Repository file path
+Review status	Draft / Reviewed / Approved
+
+This metadata is my recommendation for traceability, rather than an explicit requirement from this conversation.
+
+Section 1: Program functionality
+
+This section should explain the business purpose of the program at a high level.
+
+It should answer:
+
+* What is the objective of the program?
+* What business functionality does it perform?
+* What are its major responsibilities?
+* What is the expected outcome?
+
+Illustrative example:
+
+The Loan Payment Processing program processes customer loan payments, validates the loan account, calculates the payment allocation between principal and interest, and updates the outstanding loan balance.
+
+ID	Functionality
+F-01	Validate the loan account
+F-02	Determine payment eligibility
+F-03	Calculate payment allocation
+F-04	Update the loan balance
+F-05	Return the processing result
+
+There is no need to explain every COBOL paragraph or implementation step here.
+
+Section 2: Data specification
+
+Vijay explicitly mentioned that this section should be detailed at the individual field level.
+
+The agent should identify the data required to perform the program’s functionality.
+
+Data field	Data type	Usage	Business description
+LOAN-ID	Alphanumeric	Input	Unique loan identifier
+PAYMENT-AMT	Decimal	Input	Customer payment amount
+LOAN-STATUS	Alphanumeric	Input	Current loan status
+INTEREST-DUE	Decimal	Input/Output	Outstanding interest
+LOAN-BALANCE	Decimal	Input/Output	Outstanding principal balance
+RETURN-CODE	Numeric	Output	Processing result
+
+The actual specification should also capture relevant field lengths, permitted values, source copybooks, record definitions and field-level constraints wherever supported by the source code.
+
+Inputs and outputs can be represented within this section instead of maintaining separate, repetitive sections.
+
+Section 3: Business rules
+
+This section describes how the program processes its data to achieve its functionality.
+
+Vijay specifically referred to the IF–ELSE conditions within the program. However, the agent should extract all meaningful business decisions, including calculations, validations, conditional processing and exception handling.
+
+A decision-table format would make this readable for both humans and agents.
+
+Rule ID	Condition	Action
+BR-01	Loan account does not exist	Reject payment
+BR-02	Payment amount is zero or negative	Return validation error
+BR-03	Loan account is closed	Reject payment
+BR-04	Outstanding interest exists	Allocate payment toward interest according to applicable rules
+BR-05	Payment is successfully processed	Update loan balance
+
+Each rule should have a source reference so that Suraj or another SME can verify it against the actual COBOL program.
+
+The examples above are illustrative, not extracted from your actual ILN codebase.
+
+3. What should be removed or reorganized from your existing specification?
+
+Existing section	Recommended approach
+Executive summary	Incorporate into functionality
+Program synopsis	Incorporate into functionality
+Preconditions	Incorporate into relevant business rules
+Postconditions	Incorporate into expected outcomes
+Input contracts	Incorporate into data specification
+Output contracts	Incorporate into data specification
+Business rules	Retain as a core section
+Non-functional requirements	Include only relevant, verified constraints; avoid generic content
+Technical dependencies	Capture where relevant to data or functionality
+Source evidence	Retain for auditability
+Review and approval	Retain for human governance
+
+He is not necessarily asking you to discard the extracted information. He is asking you to organize meaningful information under the three core sections instead of generating numerous disconnected sections.
+
+4. Human and agent consumability
+
+Another very important point Vijay made is that you should not generate two different specifications — one for humans and another for agents.
+
+ILN source code
+
+COBOL, copybooks and relevant dependencies
+
+RAG-based Specification Agent
+
+Retrieve, analyze and extract business behavior
+
+Program Specification
+
+Functionality · Data · Business Rules
+
+Human Review and Approval
+
+SME validates correctness, completeness and source evidence
+
+Approved Program Specification
+
+Available for module-level analysis and downstream agents
+
+A structured Markdown document with consistent headings, field definitions, rule identifiers and tables would be a reasonable format for this purpose. Vijay did not explicitly mandate Markdown in this conversation.
+
+5. Final recommended document template
+
+Your Specification Agent should generate something like this:
+
+Program Specification — [Program Name]
+
+Application: ILN
+Module: [Module Name]
+Source Reference: [Repository Path]
+Version: [Version]
+Review Status: Draft
+
+1. Program Functionality
+
+Business Objective
+
+[Concise description of the program’s business purpose.]
+
+Functional Responsibilities
+
+Function ID	Functional Description
+F-001	[Business functionality]
+
+Expected Outcome
+
+[Expected business result of executing the program.]
+
+2. Data Specification
+
+Field Name	Business Description	Data Type / Length	Input / Output	Constraints	Source Reference
+[Field]	[Description]	[Definition]	[Usage]	[Constraints]	[Source]
+
+Data Dependencies
+
+[Relevant copybooks, files, records and external data dependencies.]
+
+3. Business Rules
+
+Rule ID	Related Function	Condition	Action / Outcome	Source Reference
+BR-001	F-001	[Condition]	[Business action]	[Source]
+
+Calculations and Processing Logic
+
+[Relevant formulas, processing sequences and business transformations.]
+
+Exception Handling
+
+[Business exceptions and corresponding outcomes.]
+
+⸻
+
+Review and Approval
+
+* Reviewed by:
+* Review status:
+* Unresolved findings:
+* Approval date:
+
+6. What you should do next for your MVP
+
+Considering that you have already configured your custom Specification Agent in GitLab Duo DAP, I would recommend modifying its output instructions rather than redesigning your entire RAG approach at this stage.
+
+* Update the Specification Agent instructions to follow the three-section structure.
+* Generate a specification for one ILN program.
+* Verify the extracted functionality, data definitions and business rules against the source code.
+* Review the generated specification with Suraj.
+* Incorporate his feedback into the agent instructions and specification template.
+* Once the program-level output is reliable, proceed toward module-level specification generation.
+
+My interpretation of Vijay’s expectation
+
+The most important change is that your Specification Agent should move from source code documentation to business specification generation.
+
+He does not want an exhaustive report describing everything that exists in a COBOL program. He wants an authoritative specification that captures what the program does, what data it requires and how it processes that data, with sufficient detail to recreate its behavior.
+
+His ultimate test for your generated specification is:
+
+Can a human understand and verify it, and can another AI agent use that same approved specification to recreate the program’s behavior without losing any business logic?
+
+That should be the guiding principle for your Feature 1 implementation. You should still cross-check the revised structure against the original acceptance criteria before removing any mandatory content.
