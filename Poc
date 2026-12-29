@@ -1,0 +1,69 @@
+Perform a read-only inspection of both the G Drive
+directory and the locally synced SharePoint directory
+that we previously accessed.
+
+Identify folders related to:
+- ILN (Installment Lending)
+- Securitization
+
+Search folder names recursively without opening
+document contents.
+
+Provide:
+1. Matching folder names.
+2. Full directory paths.
+3. Number of files within each matching folder.
+4. Number of subfolders.
+5. Any access restrictions encountered.
+
+Do not modify, move, delete or create any files.
+Do not scan unrelated document contents.
+
+
+
+
+Create a read-only file metadata inventory for the
+identified Securitization folders across both locations.
+
+Capture:
+- Source location (G Drive or SharePoint)
+- File name
+- File extension
+- Full file path
+- File size in bytes
+- Last modified timestamp
+
+Provide total file counts, total storage size,
+and file type distribution for each location.
+
+Use PowerShell commands for accurate enumeration.
+Do not generate Python scripts.
+Do not read document contents.
+Do not make any changes to existing files.
+
+
+
+
+Using the collected metadata, identify potential
+duplicate documents within and across both locations.
+
+Classify them into:
+
+Category A: Same filename and same file size.
+Category B: Different filename and same file size.
+Category C: Same filename and different file size.
+Category D: Similar filenames with version variations.
+
+Provide a summary table containing:
+- Duplicate group ID
+- File names
+- Source paths
+- File sizes
+- Last modified dates
+- Match category
+- Recommended validation action
+
+Report the total number of potential duplicate groups.
+
+Do not declare files as confirmed duplicates based
+on metadata alone. Do not modify any files.
