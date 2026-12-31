@@ -1,0 +1,13 @@
+{
+  "keywords": ["Securitization", "HELOC"],
+  "search_locations": [
+    { "name": "G Drive",  "path": "G:/" },
+    { "name": "I Drive",  "path": "I:/" },
+    { "name": "OneDrive", "path": "C:/Users/YourName/OneDrive" }
+  ],
+  "output_dir": "C:/KeywordFinder/Output",
+  "report_file": "Keyword_Search_Report.xlsx",
+  "match_mode": "contains",
+  "file_extensions": [],
+  "exclude_dirs": ["$recycle.bin", "system volume information", ".git", "node_modules", "~$"]
+}
