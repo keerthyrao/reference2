@@ -1,0 +1,5 @@
+# The project uses only the Python standard library (Python 3.9 or newer).
+# No packages need to be installed.
+#
+# Optional, only if you want to open the results with pandas:
+# pandas>=2.0

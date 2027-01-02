@@ -1,13 +1,25 @@
 {
-  "keywords": ["Securitization", "HELOC"],
-  "search_locations": [
-    { "name": "G Drive",  "path": "G:/" },
-    { "name": "I Drive",  "path": "I:/" },
-    { "name": "OneDrive", "path": "C:/Users/YourName/OneDrive" }
+  "scan_paths": [
+    "C:\\",
+    "D:\\",
+    "E:\\",
+    "I:\\",
+    "G:\\"
   ],
-  "output_dir": "C:/KeywordFinder/Output",
-  "report_file": "Keyword_Search_Report.xlsx",
-  "match_mode": "contains",
-  "file_extensions": [],
-  "exclude_dirs": ["$recycle.bin", "system volume information", ".git", "node_modules", "~$"]
+  "output_directory": "./output",
+  "process_directory": "./process",
+  "log_directory": "./logs",
+  "max_workers": 10,
+  "excluded_directories": [
+    "$RECYCLE.BIN",
+    "System Volume Information",
+    "Windows",
+    "node_modules",
+    ".git",
+    "__pycache__"
+  ],
+  "excluded_extensions": [],
+  "follow_symlinks": false,
+  "batch_size": 500,
+  "progress_interval_seconds": 5
 }
